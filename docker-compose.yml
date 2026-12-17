@@ -1,0 +1,55 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: petcare-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: petcare
+      POSTGRES_USER: petcare
+      POSTGRES_PASSWORD: petcare_dev
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - petcare_postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U petcare -d petcare"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ./api
+
+    container_name: petcare-api
+
+    restart: unless-stopped
+
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "true"
+
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: name
+      DB_USER: user
+      DB_PASSWORD: password
+
+      CORS_ORIGIN: "*"
+
+      DEMO_USER_ID: "00000000-0000-0000-0000-000000000101"
+      DEMO_OPERATIONS_ID: "00000000-0000-0000-0000-000000000103"
+
+    ports:
+      - "8080:80"
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  petcare_postgres_data:
