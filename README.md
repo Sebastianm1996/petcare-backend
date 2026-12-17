@@ -93,12 +93,6 @@ The database design focuses on:
 - Docker
 - Git
 
-### Clone the Repository
-
-```bash
-git clone https://github.com/Sebastianm1996/pet-health-platform.git
-cd pet-health-platform
-```
 
 Additional configuration and execution instructions will be provided as development progresses.
 
